@@ -1,0 +1,989 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+:root {
+    --primary: #7155e8;
+    --primary-dark: #5940cc;
+    --primary-light: #f0edff;
+
+    --dark: #25223b;
+    --text: #858197;
+
+    --white: #ffffff;
+    --background: #f6f5fc;
+
+    --border: #eeecf5;
+
+    --green: #21a77a;
+    --red: #e45b68;
+
+    --shadow: 0 20px 65px rgba(48, 37, 100, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: 'DM Sans', sans-serif;
+
+    color: var(--dark);
+    background: var(--background);
+
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #b4a5ff;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   2. BACKGROUND DECORATION
+===================================== */
+
+.background-shape {
+    position: fixed;
+    z-index: -1;
+
+    border-radius: 50%;
+
+    filter: blur(2px);
+}
+
+.shape-one {
+    width: 320px;
+    height: 320px;
+
+    top: -100px;
+    left: -100px;
+
+    background: #e9e4ff;
+}
+
+.shape-two {
+    width: 400px;
+    height: 400px;
+
+    bottom: -180px;
+    right: -130px;
+
+    background: #e8e3ff;
+}
+
+
+/* =====================================
+   3. MAIN CONTAINER
+===================================== */
+
+.app-container {
+    width: min(100% - 30px, 750px);
+
+    margin: 55px auto 30px;
+}
+
+
+/* =====================================
+   4. TODO CARD
+===================================== */
+
+.todo-card {
+    padding: 38px;
+
+    background: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =====================================
+   5. HEADER
+===================================== */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #8168f3,
+        #5c41d2
+    );
+
+    color: var(--white);
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-highlight {
+    color: var(--primary);
+}
+
+.app-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    color: var(--text);
+    font-weight: 700;
+}
+
+
+/* =====================================
+   6. WELCOME SECTION
+===================================== */
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 35px 0 30px;
+}
+
+.welcome-label {
+    color: var(--primary);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(29px, 5vw, 39px);
+
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+}
+
+.welcome-section h1 span {
+    color: var(--primary);
+}
+
+.welcome-description {
+    max-width: 460px;
+
+    margin-top: 12px;
+
+    color: var(--text);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.welcome-icon {
+    width: 75px;
+    height: 75px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: var(--primary-light);
+
+    font-size: 33px;
+
+    transform: rotate(8deg);
+}
+
+
+/* =====================================
+   7. STATISTICS
+===================================== */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 13px;
+
+    margin-bottom: 32px;
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 17px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #fdfcff;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+}
+
+.total-icon {
+    background: #eeeaff;
+}
+
+.active-icon {
+    background: #fff4df;
+}
+
+.completed-icon {
+    background: #e4f8ef;
+    color: var(--green);
+    font-weight: 800;
+}
+
+.stat-box p {
+    color: var(--text);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    margin-bottom: 4px;
+}
+
+.stat-box h2 {
+    font-size: 21px;
+    line-height: 1;
+}
+
+
+/* =====================================
+   8. TASK INPUT SECTION
+===================================== */
+
+.task-input-section {
+    margin-bottom: 32px;
+}
+
+.task-input-section > label {
+    display: block;
+
+    margin-bottom: 11px;
+
+    color: var(--dark);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.4px;
+}
+
+.task-form {
+    display: flex;
+    gap: 10px;
+}
+
+.task-form input {
+    min-width: 0;
+    flex: 1;
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #fbfaff;
+
+    color: var(--dark);
+
+    font-size: 12px;
+
+    transition: border 0.2s ease;
+}
+
+.task-form input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.task-form input::placeholder {
+    color: #aaa6b8;
+}
+
+.add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.add-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.add-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.input-message {
+    min-height: 17px;
+
+    margin-top: 7px;
+
+    color: var(--red);
+    font-size: 11px;
+}
+
+
+/* =====================================
+   9. LIST HEADER
+===================================== */
+
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+.list-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.list-header p {
+    margin-top: 4px;
+
+    color: var(--text);
+
+    font-size: 11px;
+}
+
+.clear-button {
+    padding: 9px 12px;
+
+    border: 1px solid #f3e1e3;
+    border-radius: 7px;
+
+    background: #fff8f8;
+
+    color: var(--red);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.clear-button:hover {
+    background: #ffecee;
+}
+
+
+/* =====================================
+   10. FILTER BUTTONS
+===================================== */
+
+.filter-container {
+    display: flex;
+    gap: 7px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-button {
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #f7f6fb;
+
+    color: var(--text);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.filter-button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.filter-button.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* =====================================
+   11. TASK LIST
+===================================== */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding-top: 17px;
+
+    list-style: none;
+}
+
+
+/* =====================================
+   12. TASK ITEM
+===================================== */
+
+.task-item {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--white);
+
+    transition: all 0.2s ease;
+
+    animation: taskAppear 0.25s ease;
+}
+
+@keyframes taskAppear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item:hover {
+    border-color: #d9d1ff;
+    background: #fdfcff;
+}
+
+
+/* =====================================
+   13. CUSTOM CHECKBOX
+===================================== */
+
+.task-checkbox {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   14. TASK TEXT
+===================================== */
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-text {
+    display: block;
+
+    overflow-wrap: anywhere;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.6;
+}
+
+.task-date {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #aaa6b8;
+
+    font-size: 9px;
+}
+
+.task-item.completed .task-text {
+    color: #aaa6b8;
+    text-decoration: line-through;
+}
+
+.task-item.completed {
+    background: #fbfdfa;
+}
+
+
+/* =====================================
+   15. TASK ACTION BUTTONS
+===================================== */
+
+.task-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.action-button {
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #f6f4ff;
+
+    font-size: 13px;
+
+    transition: all 0.2s ease;
+}
+
+.edit-button {
+    color: var(--primary);
+}
+
+.edit-button:hover {
+    background: #e9e3ff;
+}
+
+.delete-button {
+    color: var(--red);
+    background: #fff2f3;
+}
+
+.delete-button:hover {
+    background: #ffe1e4;
+}
+
+
+/* =====================================
+   16. EMPTY STATE
+===================================== */
+
+.empty-state {
+    padding: 35px 15px;
+
+    text-align: center;
+
+    display: none;
+}
+
+.empty-state.show {
+    display: block;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    color: var(--text);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   17. PROGRESS SECTION
+===================================== */
+
+.progress-section {
+    margin-top: 28px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.progress-header strong {
+    color: var(--primary);
+}
+
+.progress-track {
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #eeeaf8;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #8d75f5,
+        #5b3fd1
+    );
+
+    transition: width 0.4s ease;
+}
+
+
+/* =====================================
+   18. FOOTER
+===================================== */
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 27px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.app-footer p {
+    color: var(--text);
+    font-size: 10px;
+}
+
+.app-footer p span {
+    color: var(--red);
+}
+
+.clear-all-button {
+    border: none;
+    background: transparent;
+
+    color: var(--red);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.clear-all-button:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   19. COPYRIGHT
+===================================== */
+
+.copyright {
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #9995aa;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   20. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 650px) {
+
+    .app-container {
+        margin-top: 30px;
+    }
+
+    .todo-card {
+        padding: 27px 22px;
+    }
+
+    .stats-section {
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 12px 9px;
+        gap: 8px;
+    }
+
+    .stat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .stat-box p {
+        font-size: 9px;
+    }
+
+    .stat-box h2 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =====================================
+   21. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 450px) {
+
+    .app-container {
+        width: calc(100% - 22px);
+        margin-top: 15px;
+    }
+
+    .todo-card {
+        padding: 22px 15px;
+        border-radius: 16px;
+    }
+
+    .app-label {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .welcome-section {
+        padding: 28px 0 24px;
+    }
+
+    .welcome-section h1 {
+        font-size: 29px;
+    }
+
+    .welcome-description {
+        font-size: 11px;
+    }
+
+    .welcome-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        border-radius: 13px;
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .stat-box {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+        padding: 11px 9px;
+    }
+
+    .stat-box h2 {
+        font-size: 17px;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .task-form input {
+        width: 100%;
+        flex: auto;
+    }
+
+    .add-button {
+        min-height: 44px;
+        width: 100%;
+    }
+
+    .list-header {
+        align-items: flex-start;
+    }
+
+    .clear-button {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .filter-container {
+        gap: 5px;
+    }
+
+    .filter-button {
+        flex: 1;
+        padding: 9px 5px;
+        font-size: 9px;
+    }
+
+    .task-item {
+        gap: 8px;
+        padding: 11px 9px;
+    }
+
+    .task-text {
+        font-size: 11px;
+    }
+
+    .task-actions {
+        gap: 4px;
+    }
+
+    .action-button {
+        width: 27px;
+        height: 27px;
+        font-size: 11px;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+}
+
+
+/* =====================================
+   22. SMALL SCREEN
+===================================== */
+
+@media (max-width: 340px) {
+
+    .todo-card {
+        padding: 18px 11px;
+    }
+
+    .app-label {
+        display: none;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+    }
+
+    .stat-box {
+        padding: 9px 6px;
+    }
+
+}

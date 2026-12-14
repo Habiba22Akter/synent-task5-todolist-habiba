@@ -56,7 +56,7 @@ synent-task5-todolist-habiba/
 
 1. Clone the repository:
 
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/Habiba22Akter/synent-task5-todolist-habiba.git
 
 2. Open the project folder in VS Code.
 
@@ -86,11 +86,11 @@ is cleared.
 
 ## Live Demo
 
-Add your deployed website URL here.
+Deployed website URL: https://habiba22akter.github.io/synent-task5-todolist-habiba/
 
 ## GitHub Repository
 
-Add your repository URL here.
+Repository URL: https://github.com/Habiba22Akter/synent-task5-todolist-habiba
 
 ## Author
 

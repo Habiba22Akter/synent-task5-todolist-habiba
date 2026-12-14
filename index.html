@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="TaskFlow is a smart and responsive to-do list application.">
+
+    <title>TaskFlow | Smart To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background Decoration -->
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+
+    <!-- Main Application -->
+
+    <main class="app-container">
+
+        <section class="todo-card">
+
+            <!-- Header -->
+
+            <header class="app-header">
+
+                <div class="brand">
+
+                    <div class="brand-icon">
+                        ✓
+                    </div>
+
+                    <span>Task<span class="brand-highlight">Flow</span></span>
+
+                </div>
+
+                <span class="app-label">
+                    YOUR PRODUCTIVITY SPACE
+                </span>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+
+            <section class="welcome-section">
+
+                <div>
+
+                    <p class="welcome-label">
+                        STAY ORGANIZED
+                    </p>
+
+                    <h1>
+                        Manage your
+                        <span>daily tasks.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Plan your day, track your progress,
+                        and get things done one task at a time.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    ✨
+                </div>
+
+            </section>
+
+
+            <!-- Task Statistics -->
+
+            <section class="stats-section">
+
+                <div class="stat-box">
+
+                    <div class="stat-icon total-icon">📋</div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <div class="stat-icon active-icon">⏳</div>
+
+                    <div>
+                        <p>Pending</p>
+                        <h2 id="activeCount">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <div class="stat-icon completed-icon">✓</div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Task Section -->
+
+            <section class="task-input-section">
+
+                <label for="taskInput">
+                    ADD A NEW TASK
+                </label>
+
+                <form id="taskForm" class="task-form">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                        maxlength="100"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="add-button">
+
+                        <span>+</span>
+                        Add Task
+
+                    </button>
+
+                </form>
+
+                <p id="inputMessage" class="input-message"
+                   aria-live="polite"></p>
+
+            </section>
+
+
+            <!-- Task List Header -->
+
+            <section class="list-section">
+
+                <div class="list-header">
+
+                    <div>
+
+                        <h2>Your Tasks</h2>
+
+                        <p id="taskSummary">
+                            You have no tasks yet.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="clearCompleted"
+                        class="clear-button">
+
+                        Clear Completed
+
+                    </button>
+
+                </div>
+
+
+                <!-- Filter Buttons -->
+
+                <div class="filter-container"
+                     role="group"
+                     aria-label="Filter tasks">
+
+                    <button
+                        type="button"
+                        class="filter-button active"
+                        data-filter="all">
+
+                        All
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="active">
+
+                        Active
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="completed">
+
+                        Completed
+
+                    </button>
+
+                </div>
+
+
+                <!-- Dynamic Task List -->
+
+                <ul id="taskList" class="task-list"
+                    aria-live="polite">
+                </ul>
+
+
+                <!-- Empty State -->
+
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon">
+                        📝
+                    </div>
+
+                    <h3 id="emptyTitle">
+                        No tasks yet!
+                    </h3>
+
+                    <p id="emptyDescription">
+                        Add your first task and start
+                        organizing your day.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Progress Section -->
+
+            <section class="progress-section">
+
+                <div class="progress-header">
+
+                    <span>Daily Progress</span>
+
+                    <strong id="progressText">0%</strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div id="progressBar"
+                         class="progress-bar">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+
+            <footer class="app-footer">
+
+                <p>
+                    Made with <span>♥</span> for better productivity
+                </p>
+
+                <button type="button"
+                        id="clearAll"
+                        class="clear-all-button">
+
+                    Clear All Tasks
+
+                </button>
+
+            </footer>
+
+        </section>
+
+        <p class="copyright">
+            © 2026 TaskFlow. All Rights Reserved.
+        </p>
+
+    </main>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
